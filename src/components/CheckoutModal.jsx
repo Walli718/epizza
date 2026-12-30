@@ -38,7 +38,8 @@ export default function CheckoutModal({
     if (isOpen) {
       setConfirmedOrder(null)
       setError('')
-      if (user?.name && !name) setName(user.name)
+      if (user?.name && !user.isGuest && !name) setName(user.name)
+      if (user?.phone && !user.isGuest && !phone) setPhone(user.phone)
     }
   }, [isOpen, user])
 
@@ -65,7 +66,8 @@ export default function CheckoutModal({
       ...items.map((item) => {
         const opt = item.optionLabel ? ` (${item.optionLabel})` : ''
         const extras = item.addons?.length ? ` [${item.addons.join(', ')}]` : ''
-        return `• ${item.quantity}x ${item.name}${opt}${extras} — Rs. ${(
+        const itemNote = item.notes ? ` — Note: "${item.notes}"` : ''
+        return `• ${item.quantity}x ${item.name}${opt}${extras}${itemNote} — Rs. ${(
           item.unitPrice * item.quantity
         ).toLocaleString('en-US')}`
       }),
@@ -114,6 +116,7 @@ export default function CheckoutModal({
         name: item.name,
         optionLabel: item.optionLabel || '',
         addons: item.addons || [],
+        notes: item.notes || '',
         quantity: item.quantity,
         unitPrice: item.unitPrice,
         lineTotal: item.unitPrice * item.quantity,
@@ -256,6 +259,11 @@ export default function CheckoutModal({
                       {item.addons?.length > 0 && (
                         <span className="block text-[10.5px] text-[#7C4304] truncate">
                           {item.addons.join(' • ')}
+                        </span>
+                      )}
+                      {item.notes && (
+                        <span className="block text-[10px] italic text-[#8C6A3E] truncate">
+                          Note: {item.notes}
                         </span>
                       )}
                     </span>

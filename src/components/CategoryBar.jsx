@@ -28,7 +28,7 @@ export default function CategoryBar({ activeCategory, onSelectCategory }) {
   return (
     <nav
       aria-label="Menu categories"
-      className="sticky top-[120px] md:top-[100px] z-30 frosted-cream border-b border-[#E5B869]/40 py-3.5"
+      className="sticky top-[144px] sm:top-[151px] lg:top-[98px] z-30 frosted-cream border-b border-[#E5B869]/40 py-3.5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 rounded-full bg-white/80 border border-[#F0C987]/70 shadow-[0_6px_20px_-10px_rgba(140,78,8,0.14)]">

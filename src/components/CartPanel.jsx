@@ -126,6 +126,11 @@ export default function CartPanel({
                       </span>
                     )}
                   </div>
+                  {item.notes && (
+                    <p className="mt-1 text-[10.5px] italic text-[#7C4304] bg-[#FFF7E6] border border-[#F0C987]/50 rounded-lg px-2 py-0.5">
+                      Note: {item.notes}
+                    </p>
+                  )}
                 </div>
 
                 <button

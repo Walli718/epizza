@@ -6,9 +6,67 @@ export const STORE_INFO = {
   address: 'Main Peshawar Rd, Near Royal Honda, Mehrabadi, Rawalpindi',
   shortAddress: 'Main Peshawar Rd, Mehrabadi, Rawalpindi',
   deliveryRadius: '5km Free Delivery',
+  deliveryAreas: 'Siham / Dhok Mustaqim',
   bundleMinQty: 3,
   bundleDiscountRate: 0.15,
 }
+
+export const ABOUT_HIGHLIGHTS = [
+  {
+    id: 'dough',
+    icon: 'Flame',
+    title: 'Hand-Stretched Fresh Dough',
+    description:
+      'Every base is prepared fresh daily and hand-stretched to order for an airy golden crust with a crisp artisan bite.',
+  },
+  {
+    id: 'halal',
+    icon: 'ShieldCheck',
+    title: '100% Halal Ingredients',
+    description:
+      'Locally sourced halal meats, farm-fresh peppers and olives, and generous layers of real bubbling mozzarella.',
+  },
+  {
+    id: 'delivery',
+    icon: 'Truck',
+    title: 'Hot & Fast 5km Delivery',
+    description:
+      'Free oven-to-door delivery within 5km around Mehrabadi, Siham & Dhok Mustaqim so every slice arrives piping hot.',
+  },
+  {
+    id: 'beast',
+    icon: 'Sparkles',
+    title: 'Signature Folded Beast & Sauces',
+    description:
+      'Home to Rawalpindi’s famous dough-folded Beast Burgers, crown-stuffed crusts, and house-made Special & Beast sauces.',
+  },
+]
+
+export const CRUST_OPTIONS = [
+  {
+    id: 'regular',
+    name: 'Regular Crust',
+    short: 'Regular',
+    description: 'Classic golden hand-stretched base',
+    prices: { Solo: 0, Regular: 0, Large: 0, Family: 0 },
+  },
+  {
+    id: 'stuffed',
+    name: 'Stuffed Crust',
+    short: 'Stuffed',
+    description: 'Rich melted cheese or kabab-stuffed edge',
+    prices: { Solo: 120, Regular: 180, Large: 250, Family: 300 },
+  },
+  {
+    id: 'crown',
+    name: 'Crown Crust',
+    short: 'Crown',
+    description: 'Signature chicken-filled crown pockets',
+    prices: { Solo: 150, Regular: 220, Large: 290, Family: 350 },
+  },
+]
+
+export const DRINK_OPTIONS = ['Cola', 'Sprite', 'Fanta', '7Up', 'Pepsi', 'Dew']
 
 export const CATEGORIES = [
   { id: 'all', label: 'All Menu', icon: 'UtensilsCrossed' },
@@ -408,6 +466,7 @@ export const MENU_ITEMS = [
     badge: 'Signature',
     visual: 'burger',
     variants: { Single: 490, Double: 750 },
+    variantLabel: 'Patty Size',
   },
   {
     id: 'folded-beast-beef',
@@ -419,6 +478,7 @@ export const MENU_ITEMS = [
     badge: 'Premium',
     visual: 'burger',
     variants: { Single: 650, Double: 950 },
+    variantLabel: 'Patty Size',
   },
   {
     id: 'zingx',
@@ -491,7 +551,8 @@ export const MENU_ITEMS = [
     description: 'Tender oven-baked wings glazed in your choice of bold signature sauce.',
     badge: '6 Pieces',
     visual: 'wings',
-    variants: { 'Peri Peri': 550, Spicy: 550, BBQ: 550 },
+    variantLabel: 'Select Flavour / Spice Level',
+    variants: { Buffalo: 550, Spicy: 550, BBQ: 550, 'Peri Peri': 550 },
   },
   {
     id: 'lasagna',
